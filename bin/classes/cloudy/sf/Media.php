@@ -32,7 +32,7 @@ class Media implements EmbedInterface
 
 	public function delete(): bool {
 		//TODO Implement
-		return false;
+		return $this->media->getBucket()->remove($this->media->getName());
 	}
 
 	public function isWritable(): bool {
@@ -84,7 +84,7 @@ class Media implements EmbedInterface
 		
 		$this->media = $this->parent->getBucket()->upload($filename, $this->basename());
 		$this->body = $data;
-		unlink($tmp);
+		unlink($filename);
 		return true;
 	}
 

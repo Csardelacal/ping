@@ -16,6 +16,7 @@ class ThumbModel extends Model
 	}
 	
 	public function getEmbed() {
+		try {
 		if (!$this->media) {
 			return null;
 		}
@@ -54,6 +55,9 @@ class ThumbModel extends Model
 					return sprintf('<img src="%s" data-large="%s" style="width: 100%%">', $uri, $medium);
 			}
 		}
+		} catch (\Exception $e) {
+			return null;
+		}
 	}
 	
 	public function getMediaEmbed() {
@@ -86,21 +90,27 @@ class ThumbModel extends Model
 		if (!$this->media) {
 			return null;
 		}
-		
-		$memcached = new \spitfire\cache\MemcachedAdapter();
-		$memcached->setTimeout(86400);
-		
-		list($uri, $mime, $post) = unserialize($memcached->get('embed_for_' . $this->media->_id . '_' . $this->aspect, function () {
-			$file = storage($this->file);
-			$post = $this->poster? storage()->get($this->poster) : null;
 
-			$uri  = $file instanceof \spitfire\storage\objectStorage\EmbedInterface? $file->publicURI() : url('image', 'preview', $this->_id)->absolute();
-			$mime = $file instanceof \spitfire\storage\objectStorage\NodeInterface? $file->mime() : 'image/png';
-			
-			return serialize([$uri, $mime, $post]);
-		}));
+		try {
 		
-		return $uri;
+			$memcached = new \spitfire\cache\MemcachedAdapter();
+			$memcached->setTimeout(86400);
+		
+			list($uri, $mime, $post) = unserialize($memcached->get('embed_for_' . $this->media->_id . '_' . $this->aspect, function () {
+				$file = storage($this->file);
+				$post = $this->poster? storage()->get($this->poster) : null;
+
+				$uri  = $file instanceof \spitfire\storage\objectStorage\EmbedInterface? $file->publicURI() : url('image', 'preview', $this->_id)->absolute();
+				$mime = $file instanceof \spitfire\storage\objectStorage\NodeInterface? $file->mime() : 'image/png';
+			
+				return serialize([$uri, $mime, $post]);
+			}));
+		
+			return $uri;
+		} catch (\Exception $e) {
+			return null;
+		}
+	
 	}
 
 }

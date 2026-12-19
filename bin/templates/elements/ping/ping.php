@@ -20,7 +20,7 @@
 						>This Ping was removed by staff</div>
 					<?php else :?>
 					<p style="margin: 0;">
-		<?= Mention::idToMentions($ping->irt->content) ?>
+		<?= htmlentities(Mention::idToMentions($ping->irt->content)) ?>
 					</p>
 					<?php endif ?>
 				</div>
@@ -72,7 +72,7 @@
 							
 							<?php endif ?>
 							<p style="margin: 0;">
-								<?= Mention::idToMentions($ping->content) ?>
+								<?= htmlentities(Mention::idToMentions($ping->content)) ?>
 							</p>
 	
 							<?php $poll = db()->table('poll\option')->get('ping__id', $ping->_id)->all() ?>

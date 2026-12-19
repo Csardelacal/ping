@@ -55,12 +55,16 @@ class PingController extends AppController
 			throw new PublicException('Authentication required', 403);
 		}
 		
+		if (!$authapp) {
+			throw new PublicException('Not allowed', 403);
+		}
+
 		/*
 		 * Default optional input to null. Spitfire already handles validation via
 		 * the @validate annotation, so we just have to assume that we need to set
 		 * fields that were empty to null.
 		 */
-		$tgtid    = $_POST['target']?? null;
+		$tgtid    = null; //$_POST['target']?? null;
 		$content  = str_replace("\r", '', $_POST['content']);
 		$url      = $_POST['url']?? null;
 		$media    = $_POST['media']?? null;

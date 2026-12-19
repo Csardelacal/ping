@@ -28,6 +28,7 @@ ini_set("display_errors" , 1);
  */
 include rtrim(__DIR__, '\/') . '/vendor/autoload.php';
 include rtrim(__DIR__, '\/') . '/spitfire/bootstrap.php';
+include rtrim(__DIR__, '\/') . '/bin/settings/services.php';
 
 ini_set('memory_limit', '4G');/**/
 

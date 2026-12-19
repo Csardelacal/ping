@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a0711ca3c99c640de52bc8c492961a94",
+    "content-hash": "1488a0715ba76ca3fb3f7762fea99ce8",
     "packages": [
         {
             "name": "commishes/figure-sdk",
@@ -792,6 +792,59 @@
             "time": "2023-08-05T12:09:49+00:00"
         },
         {
+            "name": "psr/container",
+            "version": "2.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/container.git",
+                "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/container/zipball/c71ecc56dfe541dbd90c5360474fbc405f8d5963",
+                "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.4.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Psr\\Container\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "PHP-FIG",
+                    "homepage": "https://www.php-fig.org/"
+                }
+            ],
+            "description": "Common Container Interface (PHP FIG PSR-11)",
+            "homepage": "https://github.com/php-fig/container",
+            "keywords": [
+                "PSR-11",
+                "container",
+                "container-interface",
+                "container-interop",
+                "psr"
+            ],
+            "support": {
+                "issues": "https://github.com/php-fig/container/issues",
+                "source": "https://github.com/php-fig/container/tree/2.0.2"
+            },
+            "time": "2021-11-05T16:47:00+00:00"
+        },
+        {
             "name": "psr/http-client",
             "version": "1.0.2",
             "source": {
@@ -996,6 +1049,47 @@
             "time": "2019-03-08T08:55:37+00:00"
         },
         {
+            "name": "spitfire/dependency-provider",
+            "version": "0.2.11",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Magic3W/provider.git",
+                "reference": "9472defa78d0ae08496425dc6565551bbefcd2f0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Magic3W/provider/zipball/9472defa78d0ae08496425dc6565551bbefcd2f0",
+                "reference": "9472defa78d0ae08496425dc6565551bbefcd2f0",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8",
+                "psr/container": "^2.0"
+            },
+            "require-dev": {
+                "infection/infection": "^0.27.0",
+                "phpstan/phpstan": "^1.4",
+                "phpunit/phpunit": "^9.5",
+                "squizlabs/php_codesniffer": "dev-dev/scope-indent-blank-lines"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "spitfire\\provider\\": "./src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Service Container. Implements PSR 11",
+            "support": {
+                "issues": "https://github.com/Magic3W/provider/issues",
+                "source": "https://github.com/Magic3W/provider/tree/0.2.11"
+            },
+            "time": "2023-07-27T17:56:21+00:00"
+        },
+        {
             "name": "symfony/deprecation-contracts",
             "version": "v3.3.0",
             "source": {
@@ -1063,158 +1157,7 @@
             "time": "2023-05-23T14:45:45+00:00"
         }
     ],
-    "packages-dev": [
-        {
-            "name": "magic3w/php-coding-standard",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Magic3W/php-coding-standard.git",
-                "reference": "a8c4094a1c7ec365e4d4d2cbcac8a6157631c54a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Magic3W/php-coding-standard/zipball/a8c4094a1c7ec365e4d4d2cbcac8a6157631c54a",
-                "reference": "a8c4094a1c7ec365e4d4d2cbcac8a6157631c54a",
-                "shasum": ""
-            },
-            "require": {
-                "squizlabs/php_codesniffer": "dev-dev/scope-indent-blank-lines"
-            },
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "César de la Cal Bretschneider",
-                    "email": "cesar@magic3w.com"
-                }
-            ],
-            "description": "Magic3W Coding standard for PHP projects.",
-            "support": {
-                "issues": "https://github.com/Magic3W/php-coding-standard/issues",
-                "source": "https://github.com/Magic3W/php-coding-standard/tree/1.0.0"
-            },
-            "time": "2022-02-01T12:46:42+00:00"
-        },
-        {
-            "name": "phpstan/phpstan",
-            "version": "0.12.82",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/phpstan/phpstan.git",
-                "reference": "3920f0fb0aff39263d3a4cb0bca120a67a1a6a11"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/3920f0fb0aff39263d3a4cb0bca120a67a1a6a11",
-                "reference": "3920f0fb0aff39263d3a4cb0bca120a67a1a6a11",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.1|^8.0"
-            },
-            "conflict": {
-                "phpstan/phpstan-shim": "*"
-            },
-            "bin": [
-                "phpstan",
-                "phpstan.phar"
-            ],
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "0.12-dev"
-                }
-            },
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "PHPStan - PHP Static Analysis Tool",
-            "support": {
-                "issues": "https://github.com/phpstan/phpstan/issues",
-                "source": "https://github.com/phpstan/phpstan/tree/0.12.82"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/ondrejmirtes",
-                    "type": "github"
-                },
-                {
-                    "url": "https://www.patreon.com/phpstan",
-                    "type": "patreon"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/phpstan/phpstan",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2021-03-19T06:08:17+00:00"
-        },
-        {
-            "name": "squizlabs/php_codesniffer",
-            "version": "dev-dev/scope-indent-blank-lines",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Csardelacal/PHP_CodeSniffer.git",
-                "reference": "7a0de8d171488991cda6ac936f4cf6ee3e8bac7b"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Csardelacal/PHP_CodeSniffer/zipball/7a0de8d171488991cda6ac936f4cf6ee3e8bac7b",
-                "reference": "7a0de8d171488991cda6ac936f4cf6ee3e8bac7b",
-                "shasum": ""
-            },
-            "require": {
-                "ext-simplexml": "*",
-                "ext-tokenizer": "*",
-                "ext-xmlwriter": "*",
-                "php": ">=5.4.0"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^4.0 || ^5.0 || ^6.0 || ^7.0"
-            },
-            "bin": [
-                "bin/phpcs",
-                "bin/phpcbf"
-            ],
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-master": "3.x-dev"
-                }
-            },
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Greg Sherwood",
-                    "role": "lead"
-                }
-            ],
-            "description": "PHP_CodeSniffer tokenizes PHP, JavaScript and CSS files and detects violations of a defined set of coding standards.",
-            "homepage": "https://github.com/squizlabs/PHP_CodeSniffer",
-            "keywords": [
-                "phpcs",
-                "standards"
-            ],
-            "support": {
-                "issues": "https://github.com/squizlabs/PHP_CodeSniffer/issues",
-                "wiki": "https://github.com/squizlabs/PHP_CodeSniffer/wiki",
-                "source": "https://github.com/squizlabs/PHP_CodeSniffer"
-            },
-            "time": "2022-01-20T00:58:22+00:00"
-        }
-    ],
+    "packages-dev": [],
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": [],

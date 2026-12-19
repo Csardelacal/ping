@@ -25,18 +25,7 @@
     "minimum-stability": "dev",
 	"prefer-stable": true,
     "require": {
-        "commishes/figure-sdk": "^0.1.4"
-    },
-    "require-dev": {
-        "phpstan/phpstan": "^0.12.82",
-        "magic3w/php-coding-standard": "^1.0"
-    },
-
-	"repositories":
-	[
-			{
-				"type": "vcs",
-				"url": "https://github.com/Csardelacal/PHP_Codesniffer"
-			}
-	]
+        "commishes/figure-sdk": "^0.1.4",
+        "spitfire/dependency-provider": "^0.2.11"
+    }
 }

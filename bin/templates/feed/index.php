@@ -5,6 +5,7 @@
 	<!-- Main content-->
 	<div class="span l2">
 
+<?php if (false): ?>
 		<div class="material unpadded">
 			<?= current_context()->view->element('ping/editor.lysine.html')->render() ?>
 			
@@ -12,7 +13,7 @@
 			<?= current_context()->view->element('ping/editor.php')->set('authUser', $authUser)->render() ?>
 			</noscript>
 		</div>
-
+<?php endif; ?>
 		<?php if (db()->table('ping')->get('src__id', AuthorModel::find($authUser->id)->_id)->where('processed', 0)->first()) : ?>
 			<div class="spacer" style="height: 10px"></div>
 

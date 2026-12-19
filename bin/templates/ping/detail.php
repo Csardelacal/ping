@@ -103,7 +103,7 @@
 
 									<?php endif ?>
 									<p style="margin: 0;">
-					<?= Mention::idToMentions($notification->content) ?>
+					<?= htmlentities(Mention::idToMentions($notification->content)) ?>
 									</p>
 
 									<div class="spacer" style="height: 10px"></div>
@@ -195,7 +195,7 @@
 
 				<div class="separator"></div>
 				<?php endforeach; ?>
-				
+<?php if (false): ?>				
 				<?php if (!$authUser) : ?>
 				<p style="color: #777; font-size: .8em; text-align: center; padding: 15px 20px">
 					<a href="<?= url('account', 'login', ['returnto' => (string)spitfire\core\http\URL::current()]) ?>">Log in</a> to reply to <?= $user->getUsername() ?>...
@@ -203,6 +203,7 @@
 				<?php else : ?>
 					<?= current_context()->view->element('ping/editor.lysine.html')->render() ?>
 				<?php endif; ?>
+<?php endif; ?>
 			</div>
 			
 			<div class="spacer" style="height: 30px"></div>

@@ -1,3 +1,4 @@
+<?php try { ?>
 <div class="media-preview">
 	<?php $count = $media->count(); ?>
 	<?php if ($count == 0): ?>
@@ -39,3 +40,4 @@
 	</div>
 	<?php endif; ?>
 </div>
+<?php } catch (\spitfire\exceptions\PrivateException $e) { echo 'Could not load media'; } ?>

@@ -16,16 +16,27 @@ class UpgradeDirector extends Director
 		->table('media\media')
 		->get('figure', null)
 		->where('type', 'image')
-		->range(0, 5)->each(function (MediaModel $upload) {
+		->range(0, 50)->each(function (MediaModel $upload) {
 			try { $contents = storage()->get($upload->file)->read(); } 
-			catch (\Exception $ex) { $contents = file_get_contents($upload->file); }
+			catch (\Exception $ex) {
+				#echo $ex->getMessage(), PHP_EOL, $ex->getTraceAsString();
+				$contents = file_get_contents($upload->file);
+			}
 			
 			$file = tempnam('/tmp/', 'ping_');
 			file_put_contents($file, $contents);
+			var_dump(filesize($file));
+			var_dump(getimagesize($file));
+			
+			$time = microtime(true);
 			
 			try {
 				$figure = container()->get(FigureClient::class);
 				$result = $figure->upload($file);
+				
+				#echo $file;
+				#echo filesize($file);
+				var_dump(getimagesize($file));
 				
 				$figure->claim($result->getId(), $result->getSecret(), sprintf('Ping #%s', $upload->ping->_id));
 				
@@ -42,16 +53,26 @@ class UpgradeDirector extends Director
 				$upload->contentType = $result->getContentType();
 				$upload->store();
 			}
+			catch (\GuzzleHttp\Exception\RequestException $e) {
+				echo 'Request failed: Could not upgrade ', $upload->_id, PHP_EOL;
+                                echo $e->getMessage(), PHP_EOL, $e->getTraceAsString();
+				#echo (string)$e->getResponse()->getBody();
+                                return null;
+
+			}
 			catch (\Exception $e) {
 				echo 'Could not upgrade ', $upload->_id, PHP_EOL;
-				throw $e;
+				echo $e->getMessage(), PHP_EOL, $e->getTraceAsString();
+				return $upload->animated? $upload : null;
 			}
 			finally {
 				unlink($file);
+				echo microtime(true) - $time, ' seconds', PHP_EOL;
 			}
 			
 			return $upload;
 		})
+		->filter()
 		->each(function (MediaModel $upload) {
 			
 			echo 'Deleting ', $upload->_id, ': ', $upload->file, PHP_EOL;

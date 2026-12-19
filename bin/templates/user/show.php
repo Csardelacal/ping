@@ -52,6 +52,7 @@
 			<div class="mobile-only" style="padding: 20px 0; text-align: right">
 				<a class="button follow" href="<?= url('account', 'login') ?>" data-ping-follow="<?= $user->_id ?>">Login to follow</a>
 			</div>
+<?php if (false): ?>
 			<div class="material unpadded">
 				<?php if (!$authUser) : ?>
 				<p style="color: #777; font-size: .8em; text-align: center; padding: 15px 20px">
@@ -68,7 +69,7 @@
 			</div>
 			
 			<div class="spacer" style="height: 30px"></div>
-			
+<?php endif; ?>			
 			<?php foreach ($notifications as $notification) : ?>
 				<?= current_context()->view->element('ping/ping')->set('ping', $notification)->render() ?>
 			<div class="spacer" style="height: 10px"></div>
